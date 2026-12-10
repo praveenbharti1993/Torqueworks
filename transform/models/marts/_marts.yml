@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: mart_machine_daily
+    columns:
+      - name: snapshot_date
+        tests: [not_null]
+      - name: machine_id
+        tests: [not_null]
+      - name: downtime_minutes
+        tests: [not_null]
+  - name: mart_sensor_daily
+    columns:
+      - name: sensor_date
+        tests: [not_null]
+      - name: machine_id
+        tests: [not_null]
+      - name: reading_count
+        tests: [not_null]

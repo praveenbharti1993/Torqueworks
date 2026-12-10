@@ -1,0 +1,19 @@
+source: maintenance_tickets
+description: Maintenance work orders and breakdown records from the vendor API.
+owner: {team: Maintenance systems vendor, contact: maintenance-api@torqueworks.example}
+system: GET /tickets on the mock REST service
+delivery: REST JSON, page_size up to 200, incremental by updated_at with retries on HTTP 503
+freshness: {expected_update: ticket creation or status change, max_staleness_hours: 24}
+schema:
+  - {name: ticket_id, type: string, nullable: false, key: true}
+  - {name: machine_id, type: string, nullable: false}
+  - {name: ticket_type, type: string, nullable: false}
+  - {name: reported_at, type: timestamp UTC, nullable: false}
+  - {name: failure_at, type: timestamp UTC, nullable: true}
+  - {name: status, type: string, nullable: false, allowed: [open, in_progress, closed]}
+  - {name: closed_at, type: timestamp UTC, nullable: true}
+  - {name: technician, type: string, nullable: true}
+  - {name: notes, type: string, nullable: true}
+  - {name: updated_at, type: timestamp UTC, nullable: false}
+quality_rules: [ticket_id is unique and not null, machine_id exists in machine master, failure_at is populated only for breakdown tickets]
+change_policy: Inbox 2 upgrades to API v2 and renames machine_id to asset_id and reported_at to reported_ts; ingestion maps both back to the canonical raw schema.

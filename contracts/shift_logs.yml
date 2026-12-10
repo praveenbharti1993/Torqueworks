@@ -1,0 +1,18 @@
+source: shift_logs
+description: Machine-level production and downtime summaries for each shift.
+owner: {team: Manufacturing execution system, contact: mes@torqueworks.example}
+system: data/sources/shift_logs/shift_YYYY-MM-DD.csv (JSON after inbox 1)
+delivery: Daily files, incremental by file fingerprint; upsert key is shift_date + shift + machine_id
+freshness: {expected_update: daily after shift completion, max_staleness_hours: 12}
+schema:
+  - {name: shift_date, type: date, nullable: false}
+  - {name: shift, type: string, nullable: false, allowed: [A, B, C]}
+  - {name: machine_id, type: string, nullable: false}
+  - {name: planned_minutes, type: integer, nullable: false}
+  - {name: run_minutes, type: integer, nullable: false}
+  - {name: downtime_minutes, type: integer, nullable: true}
+  - {name: parts_produced, type: integer, nullable: false}
+  - {name: parts_rejected, type: integer, nullable: false}
+  - {name: repair_order_ref, type: string, nullable: true, description: post-event field; never use as a predictor}
+quality_rules: [one row per date/shift/machine, run plus downtime does not exceed planned minutes, rejected parts do not exceed produced parts]
+change_policy: Inbox 1 changes files from CSV to JSON from 1 May 2026; schema is otherwise equivalent.

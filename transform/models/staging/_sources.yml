@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Immutable/raw delivered values; timestamps are UTC ISO-8601 strings.
+    tables:
+      - name: machines
+        description: Machine master from plant SQLite, latest row per machine.
+      - name: maintenance_tickets
+        description: Maintenance API ticket versions, latest row per ticket.
+      - name: shift_logs
+        description: Daily shift production files, CSV or JSON depending on inbox 1.
+      - name: sensor_readings
+        description: IoT JSONL events; duplicate and late deliveries are retained in raw.

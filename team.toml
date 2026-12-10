@@ -1,0 +1,10 @@
+# Fill this in before you run anything. The team_id seeds your dataset, so use exactly the ID you were given.
+team_id = "MFG-58"
+inbox = 0          # raise to 1, 2, 3 when each client-inbox announcement is released
+
+[members]
+data_engineer = "Praveen S"
+data_quality_engineer = "Priyadarsini M"
+analytics_engineer = "Rahul Ashok Udgirkar"
+dataops_engineer = "Praveen Bharti"
+ml_engineer = "Praveen Bharti"

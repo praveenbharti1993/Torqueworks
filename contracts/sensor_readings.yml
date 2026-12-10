@@ -1,0 +1,17 @@
+source: sensor_readings
+description: Half-hourly IoT readings delivered as newline-delimited JSON events.
+owner: {team: Plant IoT gateway, contact: iot@torqueworks.example}
+system: data/sources/sensor_events/events_YYYY-MM-DD.jsonl
+delivery: Event stream replay files grouped by received date; append-only by delivery, deduplicate by event_id downstream
+freshness: {expected_update: every 30 minutes, max_staleness_hours: 2}
+schema:
+  - {name: event_id, type: string, nullable: false}
+  - {name: machine_id, type: string, nullable: false}
+  - {name: sensor_ts, type: timestamp UTC, nullable: false}
+  - {name: received_ts, type: timestamp UTC, nullable: false}
+  - {name: vibration_rms, type: float, nullable: false}
+  - {name: temperature, type: float, nullable: false, description: TX-200 reports Fahrenheit after the sensor swap}
+  - {name: spindle_load_pct, type: float, nullable: false, range: [0, 100]}
+  - {name: rpm, type: integer, nullable: false}
+quality_rules: [event_id is unique after staging deduplication, machine_id exists in machine master, sensor_ts and received_ts are retained separately to identify late and clock-drifted events]
+change_policy: Inbox 3 re-delivers late line B events; inbox 2 may change ticket API payload version.
